@@ -24,8 +24,7 @@ type ButtonAsLink = Common & {
 }
 
 const variants: Record<Variant, string> = {
-  primary:
-    'bg-gradient-to-r from-electric via-[#4aa3ff] to-cyan text-white shadow-[0_12px_34px_rgba(59,140,255,0.34)] hover:brightness-110 hover:-translate-y-0.5',
+  primary: 'btn-theme-primary hover:brightness-110 hover:-translate-y-0.5',
   secondary:
     'bg-card/80 text-text border border-border backdrop-blur-md hover:border-electric/45 hover:bg-bg-secondary hover:-translate-y-0.5',
   outline:
@@ -33,7 +32,7 @@ const variants: Record<Variant, string> = {
   'outline-light':
     'border border-white/25 text-white hover:border-cyan hover:bg-card/5 bg-transparent',
   ghost: 'text-text-muted hover:text-text hover:bg-card/60',
-  gold: 'bg-gradient-to-r from-purple to-electric text-white shadow-[0_12px_34px_rgba(165,107,255,0.3)] hover:brightness-110 hover:-translate-y-0.5',
+  gold: 'btn-theme-gold hover:brightness-110 hover:-translate-y-0.5',
 }
 
 const sizes: Record<Size, string> = {
@@ -51,7 +50,7 @@ export function Button(props: ButtonAsButton | ButtonAsLink) {
     ...rest
   } = props
 
-  const classes = `inline-flex items-center justify-center gap-2 font-semibold transition-all duration-300 disabled:opacity-55 disabled:pointer-events-none ${variants[variant]} ${sizes[size]} ${className}`
+  const classes = `inline-flex items-center justify-center gap-2 font-semibold transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] disabled:opacity-55 disabled:pointer-events-none will-change-transform ${variants[variant]} ${sizes[size]} ${className}`
 
   if ('to' in props && props.to) {
     return (

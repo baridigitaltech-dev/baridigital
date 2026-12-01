@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Search } from 'lucide-react'
 import { AnimatedSection } from '@/components/ui/AnimatedSection'
+import { StaggerGrid, StaggerItem } from '@/components/ui/StaggerGrid'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Button } from '@/components/ui/Button'
 import { portfolioCategories, projects, type ProjectCategory } from '@/data/portfolio'
@@ -54,7 +55,7 @@ export function PortfolioPreview({
                     onClick={() => setActive(cat)}
                     className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                       active === cat
-                        ? 'bg-gradient-to-r from-electric to-purple text-white'
+                        ? 'btn-theme-primary'
                         : 'border border-border bg-card text-text-muted hover:border-electric/40 hover:text-text'
                     }`}
                   >
@@ -78,12 +79,12 @@ export function PortfolioPreview({
           </div>
         )}
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((project, i) => (
-            <AnimatedSection key={project.slug} delay={i * 0.04}>
+        <StaggerGrid className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((project) => (
+            <StaggerItem key={project.slug}>
               <Link
                 to={`/work/${project.slug}`}
-                className="panel-futuristic smooth-card group flex h-full flex-col overflow-hidden rounded-2xl"
+                className="panel-futuristic group flex h-full flex-col overflow-hidden rounded-2xl"
               >
                 <div className="relative h-44 overflow-hidden">
                   <picture>
@@ -91,7 +92,7 @@ export function PortfolioPreview({
                     <img
                       src={project.image}
                       alt={project.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                       loading="lazy"
                       decoding="async"
                     />
@@ -130,9 +131,9 @@ export function PortfolioPreview({
                   </span>
                 </div>
               </Link>
-            </AnimatedSection>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
 
         {filtered.length === 0 && (
           <p className="py-12 text-center text-sm text-text-muted">No projects match your filters.</p>

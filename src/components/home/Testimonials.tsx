@@ -1,5 +1,6 @@
 import { Quote } from 'lucide-react'
 import { AnimatedSection } from '@/components/ui/AnimatedSection'
+import { StaggerGrid, StaggerItem } from '@/components/ui/StaggerGrid'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { siteConfig } from '@/data/site'
 import { testimonials } from '@/data/testimonials'
@@ -26,9 +27,9 @@ export function Testimonials() {
           />
         </AnimatedSection>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {items.map((item, i) => (
-            <AnimatedSection key={item.id} delay={i * 0.06}>
+        <StaggerGrid className="grid gap-6 md:grid-cols-3">
+          {items.map((item) => (
+            <StaggerItem key={item.id}>
               <figure className="panel-futuristic flex h-full flex-col rounded-2xl p-6">
                 <div className="mb-4 flex items-center justify-between">
                   <Quote className="text-purple" size={28} />
@@ -46,9 +47,9 @@ export function Testimonials() {
                   <p className="mt-1 text-xs text-text-muted">{item.roleLabel}</p>
                 </figcaption>
               </figure>
-            </AnimatedSection>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   )

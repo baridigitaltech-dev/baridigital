@@ -57,10 +57,10 @@ export function Logo({ className = '', size = 'md', full = false }: LogoProps) {
         />
       </span>
       <span className="flex min-w-0 flex-col leading-none">
-        <span className="font-display text-[0.92rem] font-bold tracking-[0.06em] text-text sm:text-[1.02rem] md:text-[1.08rem]">
+        <span className="font-display text-[0.82rem] font-bold tracking-[0.05em] text-text min-[380px]:text-[0.92rem] sm:text-[1.02rem] md:text-[1.08rem]">
           BARI <span className="text-cyan">DIGITAL</span>
         </span>
-        <span className="mt-1.5 font-mono-label text-[0.52rem] text-text-muted sm:text-[0.58rem]">
+        <span className="mt-1 hidden font-mono-label text-[0.52rem] text-text-muted min-[380px]:inline sm:mt-1.5 sm:text-[0.58rem]">
           Private Limited
         </span>
       </span>

@@ -1,6 +1,8 @@
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { CalendarDays, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { SEO } from '@/components/seo/SEO'
 import { EnquiryForm } from '@/components/forms/EnquiryForm'
+import { CalendlyButton, CalendlyFallbackLink } from '@/components/calendly/CalendlyButton'
+import { CalendlyInline } from '@/components/calendly/CalendlyInline'
 import { siteConfig } from '@/data/site'
 
 export function ContactPage() {
@@ -12,17 +14,60 @@ export function ContactPage() {
     <>
       <SEO
         title="Contact Us"
-        description="Contact Bari Digital Private Limited for project enquiries and consultations."
+        description="Contact Bari Digital Private Limited for project enquiries and schedule a 30-minute consultation."
         path="/contact"
       />
-      <section className="gradient-navy pt-32 pb-16 text-white">
+      <section className="gradient-navy pt-28 pb-12 text-white sm:pt-32 sm:pb-16">
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <p className="font-mono-label text-xs text-purple">Contact</p>
-          <h1 className="mt-3 font-display text-4xl font-bold md:text-5xl">Let&apos;s Talk</h1>
-          <p className="mt-4 max-w-2xl text-white/70">
+          <h1 className="mt-3 font-display text-3xl font-bold sm:text-4xl md:text-5xl">Let&apos;s Talk</h1>
+          <p className="mt-4 max-w-2xl text-sm text-white/70 sm:text-base">
             Tell us about your project. We work with clients across India, Ireland, the UK, Canada and
             other global markets.
           </p>
+          <div className="mt-6 sm:mt-8">
+            <CalendlyButton variant="primary" size="lg" className="w-full sm:w-auto">
+              Schedule a Meeting
+            </CalendlyButton>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-shell aurora-bg py-12 sm:py-16 md:py-20">
+        <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+          <div className="panel-futuristic overflow-hidden rounded-2xl p-5 sm:rounded-[1.75rem] sm:p-6 md:p-10">
+            <div className="grid min-w-0 items-start gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
+              <div>
+                <p className="font-mono-label text-[0.68rem] text-cyan">
+                  <span className="opacity-60">//</span> Book a Meeting
+                </p>
+                <h2 className="mt-3 flex items-start gap-2.5 font-display text-xl font-semibold text-text sm:items-center sm:gap-3 sm:text-2xl md:text-3xl">
+                  <CalendarDays className="mt-1 shrink-0 text-purple sm:mt-0" size={26} aria-hidden />
+                  Book a 30-Minute Consultation
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-text-muted md:text-base">
+                  Prefer a live conversation? Choose a time that works for you. Availability is managed
+                  in Calendly and shown in your local timezone — ideal for clients in Ireland and other
+                  international markets.
+                </p>
+                <ul className="mt-5 space-y-2 text-sm text-text-muted">
+                  <li>• 30-minute business consultation</li>
+                  <li>• Meeting location follows your Calendly event settings</li>
+                  <li>• Confirmation email includes join details automatically</li>
+                </ul>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <CalendlyButton variant="gold" size="md">
+                    Open Booking Popup
+                  </CalendlyButton>
+                  <CalendlyFallbackLink className="text-sm font-medium text-cyan underline-offset-2 hover:underline">
+                    Open in new tab
+                  </CalendlyFallbackLink>
+                </div>
+              </div>
+
+              <CalendlyInline className="w-full" height={700} />
+            </div>
+          </div>
         </div>
       </section>
 

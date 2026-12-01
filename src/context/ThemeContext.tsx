@@ -36,7 +36,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     document.documentElement.classList.toggle('light', theme === 'light')
     localStorage.setItem(STORAGE_KEY, theme)
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#070B18' : '#F8FAFC')
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#F7FAFC')
   }, [theme])
 
   const setTheme = useCallback((next: ThemeMode) => setThemeState(next), [])

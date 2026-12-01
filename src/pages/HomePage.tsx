@@ -1,5 +1,6 @@
 import { SEO } from '@/components/seo/SEO'
 import { Hero } from '@/components/home/Hero'
+import { ConsultationCTA } from '@/components/home/ConsultationCTA'
 import { Intro } from '@/components/home/Intro'
 import { OfficeShowcase } from '@/components/home/OfficeShowcase'
 import { ServicesGrid } from '@/components/home/ServicesGrid'
@@ -19,6 +20,7 @@ export function HomePage() {
         description="Bari Digital Private Limited transforms ambitious ideas into innovative digital solutions for clients across India, Ireland, the UK, Canada and global markets."
       />
       <Hero />
+      <ConsultationCTA />
       <Intro />
       <OfficeShowcase />
       <ServicesGrid />

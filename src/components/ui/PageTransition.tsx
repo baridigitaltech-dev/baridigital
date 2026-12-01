@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import type { ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
+import { pageVariants } from '@/lib/motion'
 
 export function PageTransition({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
@@ -11,9 +12,10 @@ export function PageTransition({ children }: { children: ReactNode }) {
   return (
     <motion.div
       key={pathname}
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      variants={pageVariants}
+      initial="initial"
+      animate="animate"
+      style={{ willChange: 'transform, opacity, filter' }}
     >
       {children}
     </motion.div>

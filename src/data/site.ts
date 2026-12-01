@@ -27,6 +27,9 @@ export const siteConfig = {
   },
   copyrightYear: new Date().getFullYear(),
   showSampleTestimonials: import.meta.env.DEV === true,
+  /** Official Calendly 30-minute consultation event */
+  calendlyUrl:
+    import.meta.env.VITE_CALENDLY_URL || 'https://calendly.com/bari-digitaltech/30min',
 }
 
 export const navLinks = [

@@ -3,8 +3,60 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, Stars } from '@react-three/drei'
 import * as THREE from 'three'
 import { useReducedMotion } from 'framer-motion'
+import { useTheme } from '@/context/ThemeContext'
 
-function NetworkSphere({ reduceMotion }: { reduceMotion: boolean }) {
+type SpherePalette = {
+  core: string
+  emissive: string
+  wireA: string
+  wireB: string
+  nodeA: string
+  nodeB: string
+  nodeC: string
+  lineA: string
+  lineB: string
+  lightA: string
+  lightB: string
+  lightC: string
+}
+
+const darkPalette: SpherePalette = {
+  core: '#2a2a2a',
+  emissive: '#d4d4d4',
+  wireA: '#f5f5f5',
+  wireB: '#a3a3a3',
+  nodeA: '#ffffff',
+  nodeB: '#cfcfcf',
+  nodeC: '#8a8a8a',
+  lineA: '#e5e5e5',
+  lineB: '#9ca3af',
+  lightA: '#ffffff',
+  lightB: '#d4d4d4',
+  lightC: '#a3a3a3',
+}
+
+const lightPalette: SpherePalette = {
+  core: '#2563eb',
+  emissive: '#1d4ed8',
+  wireA: '#0284c7',
+  wireB: '#93c5fd',
+  nodeA: '#1d4ed8',
+  nodeB: '#0ea5e9',
+  nodeC: '#1e3a8a',
+  lineA: '#2563eb',
+  lineB: '#0891b2',
+  lightA: '#2563eb',
+  lightB: '#0ea5e9',
+  lightC: '#bfdbfe',
+}
+
+function NetworkSphere({
+  reduceMotion,
+  palette,
+}: {
+  reduceMotion: boolean
+  palette: SpherePalette
+}) {
   const group = useRef<THREE.Group>(null)
   const outer = useRef<THREE.Mesh>(null)
 
@@ -31,13 +83,13 @@ function NetworkSphere({ reduceMotion }: { reduceMotion: boolean }) {
       const b = nodes[(i * 3 + 7) % nodes.length]
       const geometry = new THREE.BufferGeometry().setFromPoints([a, b])
       const material = new THREE.LineBasicMaterial({
-        color: i % 2 === 0 ? '#287BFF' : '#965BFF',
+        color: i % 2 === 0 ? palette.lineA : palette.lineB,
         transparent: true,
         opacity: 0.3,
       })
       return new THREE.Line(geometry, material)
     })
-  }, [nodes])
+  }, [nodes, palette.lineA, palette.lineB])
 
   useFrame((state) => {
     if (!group.current) return
@@ -55,35 +107,34 @@ function NetworkSphere({ reduceMotion }: { reduceMotion: boolean }) {
         <mesh>
           <icosahedronGeometry args={[0.92, 2]} />
           <meshStandardMaterial
-            color="#6D4AFF"
-            emissive="#965BFF"
-            emissiveIntensity={0.65}
-            metalness={0.72}
-            roughness={0.14}
+            color={palette.core}
+            emissive={palette.emissive}
+            emissiveIntensity={0.55}
+            metalness={0.78}
+            roughness={0.16}
             transparent
             opacity={0.95}
           />
         </mesh>
         <mesh ref={outer}>
           <icosahedronGeometry args={[1.08, 1]} />
-          <meshBasicMaterial color="#22D3EE" transparent opacity={0.2} wireframe />
+          <meshBasicMaterial color={palette.wireA} transparent opacity={0.22} wireframe />
         </mesh>
         <mesh>
           <sphereGeometry args={[1.2, 32, 32]} />
-          <meshBasicMaterial color="#287BFF" transparent opacity={0.07} wireframe />
+          <meshBasicMaterial color={palette.wireB} transparent opacity={0.08} wireframe />
         </mesh>
       </Float>
 
-      {nodes.map((pos, i) => (
-        <mesh key={i} position={pos}>
-          <sphereGeometry args={[0.028, 12, 12]} />
-          <meshStandardMaterial
-            color={i % 3 === 0 ? '#22D3EE' : i % 3 === 1 ? '#965BFF' : '#287BFF'}
-            emissive={i % 3 === 0 ? '#22D3EE' : i % 3 === 1 ? '#965BFF' : '#287BFF'}
-            emissiveIntensity={1.15}
-          />
-        </mesh>
-      ))}
+      {nodes.map((pos, i) => {
+        const color = i % 3 === 0 ? palette.nodeA : i % 3 === 1 ? palette.nodeB : palette.nodeC
+        return (
+          <mesh key={i} position={pos}>
+            <sphereGeometry args={[0.028, 12, 12]} />
+            <meshStandardMaterial color={color} emissive={color} emissiveIntensity={1.05} />
+          </mesh>
+        )
+      })}
 
       {lineObjects.map((obj, i) => (
         <primitive key={`line-${i}`} object={obj} />
@@ -92,26 +143,32 @@ function NetworkSphere({ reduceMotion }: { reduceMotion: boolean }) {
   )
 }
 
-function Scene({ reduceMotion }: { reduceMotion: boolean }) {
+function Scene({
+  reduceMotion,
+  palette,
+}: {
+  reduceMotion: boolean
+  palette: SpherePalette
+}) {
   return (
     <>
       <ambientLight intensity={0.55} />
-      <pointLight position={[3, 3, 4]} intensity={32} color="#287BFF" distance={16} />
-      <pointLight position={[-3, 1, -2]} intensity={22} color="#965BFF" distance={14} />
-      <pointLight position={[0, 4, 2]} intensity={12} color="#22D3EE" distance={12} />
+      <pointLight position={[3, 3, 4]} intensity={28} color={palette.lightA} distance={16} />
+      <pointLight position={[-3, 1, -2]} intensity={18} color={palette.lightB} distance={14} />
+      <pointLight position={[0, 4, 2]} intensity={12} color={palette.lightC} distance={12} />
       {!reduceMotion && (
         <Stars radius={40} depth={28} count={180} factor={2} saturation={0} fade speed={0.3} />
       )}
-      <NetworkSphere reduceMotion={reduceMotion} />
+      <NetworkSphere reduceMotion={reduceMotion} palette={palette} />
     </>
   )
 }
 
 function FallbackVisual() {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-md">
+    <div className="relative mx-auto aspect-square h-full w-full">
       <div className="absolute inset-[18%] rounded-full bg-gradient-to-br from-electric/35 via-purple/30 to-cyan/25 blur-2xl" />
-      <div className="absolute inset-[28%] rounded-full border border-cyan/30 bg-gradient-to-br from-[#6D4AFF]/70 to-purple/50 shadow-[0_0_50px_rgba(150,91,255,0.35)]" />
+      <div className="absolute inset-[28%] rounded-full border border-cyan/30 bg-gradient-to-br from-electric/50 to-purple/40 shadow-soft" />
     </div>
   )
 }
@@ -132,6 +189,9 @@ class SphereErrorBoundary extends Component<
 
 export function HeroSphere() {
   const reduceMotion = Boolean(useReducedMotion())
+  const { theme } = useTheme()
+  const palette = theme === 'light' ? lightPalette : darkPalette
+
   const canUseWebGL =
     typeof window !== 'undefined' &&
     (() => {
@@ -154,6 +214,7 @@ export function HeroSphere() {
       <SphereErrorBoundary fallback={<FallbackVisual />}>
         <Suspense fallback={<FallbackVisual />}>
           <Canvas
+            key={theme}
             dpr={[1, 1.6]}
             camera={{ position: [0, 0.2, 4.2], fov: 38, near: 0.1, far: 100 }}
             gl={{
@@ -170,7 +231,7 @@ export function HeroSphere() {
             }}
             style={{ width: '100%', height: '100%', background: 'transparent', touchAction: 'none' }}
           >
-            <Scene reduceMotion={reduceMotion} />
+            <Scene reduceMotion={reduceMotion} palette={palette} />
           </Canvas>
         </Suspense>
       </SphereErrorBoundary>

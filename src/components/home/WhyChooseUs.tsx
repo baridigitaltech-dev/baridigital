@@ -1,5 +1,6 @@
 import { CheckCircle2 } from 'lucide-react'
 import { AnimatedSection } from '@/components/ui/AnimatedSection'
+import { StaggerGrid, StaggerItem } from '@/components/ui/StaggerGrid'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { siteConfig, whyChooseUs } from '@/data/site'
 
@@ -8,7 +9,7 @@ export function WhyChooseUs() {
     <section className="section-shell bg-bg py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <AnimatedSection>
+          <AnimatedSection variant="slideRight">
             <SectionHeading
               align="left"
               eyebrow="Why Choose Bari Digital?"
@@ -24,17 +25,17 @@ export function WhyChooseUs() {
             </div>
           </AnimatedSection>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            {whyChooseUs.map((item, i) => (
-              <AnimatedSection key={item.title} delay={i * 0.05}>
+          <StaggerGrid className="grid gap-4 sm:grid-cols-2">
+            {whyChooseUs.map((item) => (
+              <StaggerItem key={item.title}>
                 <div className="panel-futuristic h-full rounded-2xl p-5">
                   <CheckCircle2 className="text-cyan" size={22} />
                   <h3 className="mt-3 font-display text-base font-semibold text-text">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-text-muted">{item.description}</p>
                 </div>
-              </AnimatedSection>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </div>
     </section>

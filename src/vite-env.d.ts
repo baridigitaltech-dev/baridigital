@@ -6,6 +6,7 @@ interface ImportMetaEnv {
   readonly VITE_BUSINESS_PHONE: string
   readonly VITE_OFFICE_ADDRESS: string
   readonly VITE_MAPS_EMBED_URL: string
+  readonly VITE_CALENDLY_URL: string
 }
 
 interface ImportMeta {

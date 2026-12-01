@@ -40,7 +40,7 @@ export function OfficeShowcase() {
           onMouseLeave={() => setPaused(false)}
         >
           <AnimatedSection className="relative">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-border bg-card shadow-soft">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-card shadow-soft sm:aspect-[16/10] sm:rounded-3xl">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={photo.id}
@@ -121,7 +121,7 @@ export function OfficeShowcase() {
                   onClick={() => setActive(i)}
                   className={`group flex w-full items-center gap-3 rounded-2xl border p-3 text-left transition-all duration-300 ${
                     i === active
-                      ? 'border-electric/40 bg-card shadow-[0_0_0_1px_rgba(40,123,255,0.15)]'
+                      ? 'border-electric/40 bg-card shadow-[0_0_0_1px_color-mix(in_srgb,var(--electric)_20%,transparent)]'
                       : 'border-border bg-card/60 hover:border-electric/30 hover:bg-card'
                   }`}
                 >
