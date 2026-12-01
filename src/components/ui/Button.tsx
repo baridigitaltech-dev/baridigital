@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
-type Variant = 'primary' | 'secondary' | 'gold' | 'ghost' | 'outline-light'
+type Variant = 'primary' | 'secondary' | 'outline' | 'outline-light' | 'ghost' | 'gold'
 type Size = 'sm' | 'md' | 'lg'
 
 type Common = {
@@ -11,33 +11,47 @@ type Common = {
   className?: string
 }
 
-type ButtonAsButton = Common & ButtonHTMLAttributes<HTMLButtonElement> & { to?: undefined }
-type ButtonAsLink = Common & { to: string; onClick?: () => void }
+type ButtonAsButton = Common &
+  ButtonHTMLAttributes<HTMLButtonElement> & {
+    to?: undefined
+  }
 
-const base =
-  'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan disabled:opacity-50 disabled:pointer-events-none hover:-translate-y-0.5 active:translate-y-0'
-
-const sizes: Record<Size, string> = {
-  sm: 'px-4 py-2 text-sm',
-  md: 'px-5 py-2.5 text-sm',
-  lg: 'px-7 py-3.5 text-base',
+type ButtonAsLink = Common & {
+  to: string
+  type?: never
+  disabled?: boolean
+  onClick?: () => void
 }
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-cyan text-navy hover:bg-cyan-soft shadow-[0_10px_30px_rgba(0,188,228,0.28)] hover:shadow-[0_14px_36px_rgba(0,188,228,0.38)]',
+    'bg-gradient-to-r from-electric via-[#4aa3ff] to-cyan text-white shadow-[0_12px_34px_rgba(59,140,255,0.34)] hover:brightness-110 hover:-translate-y-0.5',
   secondary:
-    'bg-navy text-white hover:bg-navy-light shadow-[0_10px_28px_rgba(16,28,53,0.2)]',
-  gold:
-    'bg-gradient-to-r from-gold to-gold-soft text-navy hover:brightness-105 shadow-[0_10px_30px_rgba(214,166,79,0.35)]',
-  ghost: 'bg-transparent text-navy border border-border hover:border-cyan hover:text-cyan hover:bg-cyan/5',
+    'bg-card/80 text-text border border-border backdrop-blur-md hover:border-electric/45 hover:bg-bg-secondary hover:-translate-y-0.5',
+  outline:
+    'border border-border text-text hover:border-electric hover:text-electric bg-transparent hover:-translate-y-0.5',
   'outline-light':
-    'bg-white/5 text-white border border-white/20 hover:border-cyan hover:text-cyan hover:bg-white/10 backdrop-blur-sm',
+    'border border-white/25 text-white hover:border-cyan hover:bg-card/5 bg-transparent',
+  ghost: 'text-text-muted hover:text-text hover:bg-card/60',
+  gold: 'bg-gradient-to-r from-purple to-electric text-white shadow-[0_12px_34px_rgba(165,107,255,0.3)] hover:brightness-110 hover:-translate-y-0.5',
+}
+
+const sizes: Record<Size, string> = {
+  sm: 'px-3.5 py-2 text-sm rounded-xl',
+  md: 'px-5 py-2.5 text-sm rounded-xl',
+  lg: 'px-6 py-3.5 text-base rounded-2xl',
 }
 
 export function Button(props: ButtonAsButton | ButtonAsLink) {
-  const { children, variant = 'primary', size = 'md', className = '' } = props
-  const classes = `${base} ${sizes[size]} ${variants[variant]} ${className}`
+  const {
+    children,
+    variant = 'primary',
+    size = 'md',
+    className = '',
+    ...rest
+  } = props
+
+  const classes = `inline-flex items-center justify-center gap-2 font-semibold transition-all duration-300 disabled:opacity-55 disabled:pointer-events-none ${variants[variant]} ${sizes[size]} ${className}`
 
   if ('to' in props && props.to) {
     return (
@@ -47,14 +61,9 @@ export function Button(props: ButtonAsButton | ButtonAsLink) {
     )
   }
 
-  const buttonProps = props as ButtonAsButton
+  const buttonProps = rest as ButtonHTMLAttributes<HTMLButtonElement>
   return (
-    <button
-      className={classes}
-      type={buttonProps.type || 'button'}
-      disabled={buttonProps.disabled}
-      onClick={buttonProps.onClick}
-    >
+    <button className={classes} {...buttonProps}>
       {children}
     </button>
   )

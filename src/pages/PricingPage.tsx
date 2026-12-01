@@ -19,19 +19,19 @@ export function PricingPage() {
       />
       <section className="gradient-navy pt-32 pb-16 text-white">
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">Pricing</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-purple">Pricing</p>
           <h1 className="mt-3 font-display text-4xl font-bold md:text-5xl text-white">Packages Built Around Your Goals</h1>
           <p className="mt-4 max-w-2xl text-white/70">
             Sample pricing for planning purposes — final quotes depend on scope. Switch between INR and USD.
           </p>
-          <div className="mt-8 inline-flex rounded-xl border border-white/15 bg-white/5 p-1">
+          <div className="mt-8 inline-flex rounded-xl border border-white/15 bg-card/5 p-1">
             {(['INR', 'USD'] as const).map((c) => (
               <button
                 key={c}
                 type="button"
                 onClick={() => setCurrency(c)}
                 className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-                  currency === c ? 'bg-cyan text-navy' : 'text-white/70 hover:text-white'
+                  currency === c ? 'bg-cyan text-text' : 'text-white/70 hover:text-white'
                 }`}
               >
                 {c}
@@ -41,7 +41,7 @@ export function PricingPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-surface-alt">
+      <section className="py-20 bg-bg-secondary">
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <AnimatedSection>
             <SectionHeading
@@ -55,7 +55,7 @@ export function PricingPage() {
             {pricingPackages.map((pkg, i) => (
               <AnimatedSection key={pkg.slug} delay={i * 0.05}>
                 <div
-                  className={`flex h-full flex-col rounded-2xl border bg-white p-6 ${
+                  className={`flex h-full flex-col rounded-2xl border bg-card p-6 ${
                     pkg.highlighted ? 'border-cyan shadow-soft ring-1 ring-cyan/30' : 'border-border'
                   }`}
                 >
@@ -64,14 +64,14 @@ export function PricingPage() {
                       Popular
                     </span>
                   )}
-                  <h3 className="font-display text-xl font-semibold text-navy">{pkg.name}</h3>
-                  <p className="mt-2 text-sm text-muted flex-none">{pkg.description}</p>
-                  <p className="mt-5 font-display text-3xl font-bold text-navy">
+                  <h3 className="font-display text-xl font-semibold text-text">{pkg.name}</h3>
+                  <p className="mt-2 text-sm text-text-muted flex-none">{pkg.description}</p>
+                  <p className="mt-5 font-display text-3xl font-bold text-text">
                     {formatPrice(pkg.priceInr, pkg.priceUsd)}
                   </p>
                   <ul className="mt-6 flex-1 space-y-2.5">
                     {pkg.features.map((f) => (
-                      <li key={f} className="flex gap-2 text-sm text-ink/80">
+                      <li key={f} className="flex gap-2 text-sm text-text/80">
                         <Check size={16} className="mt-0.5 shrink-0 text-cyan" />
                         {f}
                       </li>

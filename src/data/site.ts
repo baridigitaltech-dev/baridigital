@@ -4,8 +4,11 @@ export const siteConfig = {
   tagline: 'Turning Ideas Into Digital Reality.',
   motto: 'Innovate. Develop. Grow.',
   trustLine: 'Your Vision. Our Technology. Shared Success.',
+  headline: "Building Tomorrow's Digital Experiences, Today.",
+  heroDescription:
+    'We transform ambitious ideas into innovative digital solutions through technology, creativity and intelligent design.',
   description:
-    'Your Trusted Technology Partner for Web Development, Software Solutions, Digital Marketing, and Innovative Digital Experiences.',
+    'Bari Digital Private Limited builds premium websites, web applications, mobile experiences, and digital growth systems for clients across India, Ireland, the UK, Canada, and global markets.',
   email: import.meta.env.VITE_BUSINESS_EMAIL || 'bari.digitaltech@gmail.com',
   phone: import.meta.env.VITE_BUSINESS_PHONE || '+91 81004 52294',
   whatsapp: import.meta.env.VITE_WHATSAPP_NUMBER || '918100452294',
@@ -16,41 +19,82 @@ export const siteConfig = {
     import.meta.env.VITE_MAPS_EMBED_URL ||
     'https://maps.google.com/maps?q=1865+Rajdanga+Main+Road+Kolkata+700107&t=&z=15&ie=UTF8&iwloc=&output=embed',
   social: {
-    linkedin: '#',
-    twitter: '#',
-    instagram: '#',
-    facebook: '#',
+    linkedin: import.meta.env.VITE_SOCIAL_LINKEDIN || '',
+    twitter: import.meta.env.VITE_SOCIAL_TWITTER || '',
+    instagram: import.meta.env.VITE_SOCIAL_INSTAGRAM || '',
+    facebook: import.meta.env.VITE_SOCIAL_FACEBOOK || '',
+    github: import.meta.env.VITE_SOCIAL_GITHUB || '',
   },
-  copyrightYear: 2026,
+  copyrightYear: new Date().getFullYear(),
+  showSampleTestimonials: import.meta.env.DEV === true,
 }
 
 export const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'About Us', href: '/about' },
+  { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
-  { label: 'Our Work', href: '/work' },
+  { label: 'Portfolio', href: '/work' },
+  { label: 'Contact', href: '/contact' },
+] as const
+
+export const footerLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Services', href: '/services' },
+  { label: 'Portfolio', href: '/work' },
+  { label: 'Contact', href: '/contact' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Careers', href: '/careers' },
-  { label: 'Contact Us', href: '/contact' },
 ] as const
 
 export const processSteps = [
-  { step: 1, title: 'Discovery & Consultation', description: 'We understand your goals, audience, and business challenges.' },
-  { step: 2, title: 'Requirement Analysis', description: 'We define scope, features, timelines, and success metrics.' },
-  { step: 3, title: 'Planning & UI/UX Design', description: 'Wireframes and visual designs that reflect your brand.' },
-  { step: 4, title: 'Development', description: 'Clean, scalable code with modern technology stacks.' },
-  { step: 5, title: 'Testing & Quality Assurance', description: 'Rigorous testing across devices, browsers, and workflows.' },
-  { step: 6, title: 'Deployment', description: 'Secure launch with performance and SEO foundations.' },
-  { step: 7, title: 'Maintenance & Support', description: 'Ongoing improvements, monitoring, and dedicated support.' },
+  {
+    step: 1,
+    title: 'Discovery',
+    description: "Understand the client's goals and requirements.",
+  },
+  {
+    step: 2,
+    title: 'Planning',
+    description: 'Prepare the strategy, technical architecture and project roadmap.',
+  },
+  {
+    step: 3,
+    title: 'Design & Development',
+    description: 'Create and develop the solution with quality testing.',
+  },
+  {
+    step: 4,
+    title: 'Launch & Support',
+    description: 'Deploy the product and provide agreed post-launch assistance.',
+  },
 ]
 
 export const whyChooseUs = [
-  { title: 'Client-Focused Approach', description: 'Every solution is shaped around your business goals and users.' },
-  { title: 'Affordable & Flexible Solutions', description: 'Packages that adapt to startups, SMEs, and enterprise needs.' },
-  { title: 'Modern Technology Stack', description: 'React, Node.js, cloud, and AI-ready architectures.' },
-  { title: 'On-Time Project Delivery', description: 'Clear milestones, transparent communication, and reliable timelines.' },
-  { title: 'Dedicated Support', description: 'A partner who stays with you after launch.' },
-  { title: 'Scalable Solutions', description: 'Built to grow with your traffic, teams, and product roadmap.' },
+  {
+    title: 'Client-Focused Approach',
+    description: 'Every solution is shaped around your business goals and users.',
+  },
+  {
+    title: 'Modern Technology',
+    description: 'Contemporary stacks, clean architecture, and future-ready delivery.',
+  },
+  {
+    title: 'Creative Solutions',
+    description: 'Design and engineering that feel distinctive, not template-driven.',
+  },
+  {
+    title: 'Transparent Communication',
+    description: 'Clear milestones, honest timelines, and open collaboration.',
+  },
+  {
+    title: 'Quality-Driven Development',
+    description: 'Performance, accessibility, and maintainability built into every release.',
+  },
+  {
+    title: 'Long-Term Relationships',
+    description: 'A partner who supports growth beyond the first launch.',
+  },
 ]
 
 export const coreValues = [
@@ -59,4 +103,29 @@ export const coreValues = [
   { title: 'Transparency', description: 'Honest timelines, clear communication, and no hidden surprises.' },
   { title: 'Client Satisfaction', description: 'Success is measured by outcomes that move your business forward.' },
   { title: 'Long-Term Partnerships', description: 'We build relationships that extend beyond a single project.' },
+]
+
+export const techStack = [
+  { name: 'React', category: 'Frontend' },
+  { name: 'Next.js', category: 'Frontend' },
+  { name: 'Vite', category: 'Frontend' },
+  { name: 'Tailwind CSS', category: 'Frontend' },
+  { name: 'JavaScript', category: 'Language' },
+  { name: 'TypeScript', category: 'Language' },
+  { name: 'Python', category: 'Language' },
+  { name: 'Node.js', category: 'Backend' },
+  { name: 'Express.js', category: 'Backend' },
+  { name: 'MongoDB', category: 'Database' },
+  { name: 'PostgreSQL', category: 'Database' },
+  { name: 'Firebase', category: 'Backend' },
+  { name: 'React Native', category: 'Mobile' },
+  { name: 'Flutter', category: 'Mobile' },
+  { name: 'WordPress', category: 'CMS' },
+  { name: 'AWS', category: 'Cloud' },
+  { name: 'Docker', category: 'DevOps' },
+  { name: 'Git', category: 'Workflow' },
+  { name: 'Figma', category: 'UI/UX' },
+  { name: 'OpenAI', category: 'AI' },
+  { name: 'SEO', category: 'Growth' },
+  { name: 'Analytics', category: 'Growth' },
 ]

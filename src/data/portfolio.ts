@@ -9,6 +9,8 @@ export type Project = {
   technologies: string[]
   isSample: boolean
   accent: string
+  image: string
+  imageWebp?: string
   features?: string[]
 }
 
@@ -33,6 +35,8 @@ export const projects: Project[] = [
     technologies: ['React', 'Node.js', 'Express', 'PostgreSQL', 'JWT', 'Rich Text Editor'],
     isSample: false,
     accent: '#00BCE4',
+    image: '/projects/capital-immigrant-canada-cms.png',
+    imageWebp: '/projects/capital-immigrant-canada-cms.webp',
     features: [
       'Page & section content editing',
       'Blog / guide publishing workflow',
@@ -53,6 +57,8 @@ export const projects: Project[] = [
     technologies: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Realtime Updates', 'Tailwind CSS'],
     isSample: false,
     accent: '#D6A64F',
+    image: '/projects/restrobook-menu-management.png',
+    imageWebp: '/projects/restrobook-menu-management.webp',
     features: [
       'Online food ordering & booking',
       'Live menu & category management',
@@ -73,6 +79,8 @@ export const projects: Project[] = [
     technologies: ['React', 'Node.js', 'Express', 'PostgreSQL', 'JWT', 'File Uploads'],
     isSample: false,
     accent: '#1A8F9F',
+    image: '/projects/capital-immigration-canada-crm.png',
+    imageWebp: '/projects/capital-immigration-canada-crm.webp',
     features: [
       'Student lead & enquiry management',
       'Admission pipeline & status tracking',
@@ -93,6 +101,8 @@ export const projects: Project[] = [
     technologies: ['React', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
     isSample: false,
     accent: '#1A8F9F',
+    image: '/projects/medilynk-hospital-portal.png',
+    imageWebp: '/projects/medilynk-hospital-portal.webp',
     features: [
       'Online appointment booking',
       'Doctor & department management',
@@ -111,6 +121,8 @@ export const projects: Project[] = [
     technologies: ['React', 'Node.js', 'Stripe-ready APIs', 'Tailwind CSS'],
     isSample: false,
     accent: '#D6A64F',
+    image: '/projects/shopnova-ecommerce.png',
+    imageWebp: '/projects/shopnova-ecommerce.webp',
     features: [
       'Product catalog & filters',
       'Cart and checkout flow',
@@ -129,6 +141,8 @@ export const projects: Project[] = [
     technologies: ['React Native', 'Firebase', 'REST APIs'],
     isSample: false,
     accent: '#3B6EF5',
+    image: '/projects/edusphere-learning-app.png',
+    imageWebp: '/projects/edusphere-learning-app.webp',
     features: [
       'Course catalog & enrollment',
       'Progress tracking',
@@ -147,6 +161,8 @@ export const projects: Project[] = [
     technologies: ['React', 'Node.js', 'Maps Integration', 'Tailwind CSS'],
     isSample: false,
     accent: '#101C35',
+    image: '/projects/realtyvista-property-platform.png',
+    imageWebp: '/projects/realtyvista-property-platform.webp',
     features: [
       'Advanced property search',
       'Listing detail pages',
@@ -165,6 +181,8 @@ export const projects: Project[] = [
     technologies: ['Figma', 'Design Tokens', 'Prototype'],
     isSample: false,
     accent: '#D6A64F',
+    image: '/projects/brandforge-ui-system.png',
+    imageWebp: '/projects/brandforge-ui-system.webp',
     features: [
       'Brand identity guidelines',
       'Reusable UI components',
@@ -183,6 +201,8 @@ export const projects: Project[] = [
     technologies: ['SEO', 'Google Ads', 'Analytics', 'Content Strategy'],
     isSample: false,
     accent: '#00BCE4',
+    image: '/projects/growthpulse-seo-campaign.png',
+    imageWebp: '/projects/growthpulse-seo-campaign.webp',
     features: [
       'Keyword & competitor research',
       'On-page SEO improvements',
@@ -201,6 +221,8 @@ export const projects: Project[] = [
     technologies: ['React', 'Node.js', 'Charts', 'PostgreSQL'],
     isSample: false,
     accent: '#1A2B4D',
+    image: '/projects/fleettrack-ops-dashboard.png',
+    imageWebp: '/projects/fleettrack-ops-dashboard.webp',
     features: [
       'Live delivery status board',
       'Fleet & driver overview',

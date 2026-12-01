@@ -1,247 +1,305 @@
-import type { CSSProperties } from 'react'
+import { Component, lazy, Suspense, type ReactNode } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import {
-  ArrowRight,
-  Cloud,
-  Database,
-  Globe2,
-  Network,
-  Server,
-  Shield,
-  Sparkles,
-  Wifi,
-} from 'lucide-react'
+import { ArrowRight, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
-import { siteConfig } from '@/data/site'
+import { siteConfig, techStack } from '@/data/site'
 
-const techChips: Array<{ label: string; style: CSSProperties }> = [
-  { label: 'React', style: { top: '6%', left: '6%' } },
-  { label: 'Node', style: { top: '4%', right: '10%' } },
-  { label: 'TypeScript', style: { top: '22%', left: '-2%' } },
-  { label: 'API', style: { top: '20%', right: '-2%' } },
-  { label: 'Cloud', style: { top: '38%', left: '-6%' } },
-  { label: 'AWS', style: { top: '42%', right: '-4%' } },
-  { label: 'Docker', style: { bottom: '28%', left: '0%' } },
-  { label: 'PostgreSQL', style: { bottom: '24%', right: '2%' } },
-  { label: 'CDN', style: { bottom: '10%', left: '10%' } },
-  { label: 'SEO', style: { bottom: '8%', right: '12%' } },
-  { label: 'GraphQL', style: { top: '52%', left: '8%' } },
-  { label: 'Redis', style: { top: '56%', right: '6%' } },
-]
+const HeroSphere = lazy(() =>
+  import('@/components/3d/HeroSphere').then((m) => ({ default: m.HeroSphere })),
+)
 
-const networkNodes = [
-  { top: '12%', left: '48%' },
-  { top: '48%', left: '8%' },
-  { top: '48%', right: '8%' },
-  { bottom: '16%', left: '36%' },
-  { bottom: '16%', right: '34%' },
-]
+const orbitLabelMap: Record<string, string> = {
+  'Tailwind CSS': 'Tailwind',
+  PostgreSQL: 'Postgres',
+  'Express.js': 'Express',
+  'React Native': 'RN',
+  JavaScript: 'JS',
+  TypeScript: 'TS',
+  Analytics: 'GA',
+}
 
-function TechVisual() {
+const orbitTechs = techStack.map((t) => ({
+  label: orbitLabelMap[t.name] ?? t.name,
+  category: t.category,
+}))
+
+const accentByCategory: Record<string, string> = {
+  Frontend: 'bg-electric',
+  Backend: 'bg-purple',
+  Language: 'bg-cyan',
+  Database: 'bg-electric',
+  Mobile: 'bg-purple',
+  CMS: 'bg-cyan',
+  Cloud: 'bg-electric',
+  DevOps: 'bg-purple',
+  Workflow: 'bg-cyan',
+  'UI/UX': 'bg-purple',
+  AI: 'bg-cyan',
+  Growth: 'bg-electric',
+}
+
+function SphereFallback() {
+  return (
+    <div className="relative mx-auto aspect-square h-full w-full">
+      <div className="absolute inset-[12%] animate-pulse rounded-full bg-gradient-to-br from-electric/35 via-purple/30 to-cyan/20 blur-2xl" />
+      <div className="absolute inset-[28%] rounded-full border border-electric/20 bg-gradient-to-br from-purple/40 to-electric/30" />
+    </div>
+  )
+}
+
+class LazySphereBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    if (this.state.failed) return <SphereFallback />
+    return this.props.children
+  }
+}
+
+function OrbitPills({
+  items,
+  radius,
+  duration,
+  reverse,
+  size = 'md',
+}: {
+  items: typeof orbitTechs
+  radius: number
+  duration: number
+  reverse?: boolean
+  size?: 'sm' | 'md'
+}) {
   const reduce = useReducedMotion()
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-lg">
-      {/* Network rings */}
-      <div className="absolute inset-4 rounded-full border border-cyan/10" />
-      <div className="absolute inset-10 rounded-full border border-dashed border-white/10" />
-      <div className="absolute inset-16 rounded-full border border-gold/15" />
-      <div className="absolute inset-[22%] rounded-full border border-cyan/10" />
+    <motion.div
+      className="absolute inset-0"
+      animate={reduce ? undefined : { rotate: reverse ? -360 : 360 }}
+      transition={{ duration, repeat: Infinity, ease: 'linear' }}
+    >
+      {items.map((tech, i) => {
+        const angle = (i / items.length) * Math.PI * 2 - Math.PI / 2
+        const x = 50 + radius * Math.cos(angle)
+        const y = 50 + radius * Math.sin(angle)
+        const delay = i * 0.12
 
-      {/* Orbiting pulse ring */}
-      <motion.div
-        className="absolute inset-8 rounded-full border border-cyan/20"
-        animate={reduce ? undefined : { rotate: 360 }}
-        transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-      >
-        <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 rounded-full bg-cyan shadow-[0_0_12px_#00BCE4]" />
-      </motion.div>
-      <motion.div
-        className="absolute inset-14 rounded-full border border-gold/15"
-        animate={reduce ? undefined : { rotate: -360 }}
-        transition={{ duration: 36, repeat: Infinity, ease: 'linear' }}
-      >
-        <span className="absolute bottom-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-gold shadow-[0_0_10px_#D6A64F]" />
-      </motion.div>
+        return (
+          <span
+            key={tech.label}
+            className="absolute"
+            style={{ left: `${x}%`, top: `${y}%`, transform: 'translate(-50%, -50%)' }}
+          >
+            <motion.span
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border/80 bg-card/90 font-semibold tracking-wide text-text shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-xl ${
+                size === 'sm' ? 'px-2 py-0.5 text-[9px]' : 'px-2.5 py-1 text-[10px]'
+              }`}
+              animate={
+                reduce
+                  ? undefined
+                  : {
+                      rotate: reverse ? 360 : -360,
+                      y: [0, -3, 0, 2, 0],
+                    }
+              }
+              transition={{
+                rotate: { duration, repeat: Infinity, ease: 'linear' },
+                y: { duration: 3.6 + (i % 3), repeat: Infinity, ease: 'easeInOut', delay },
+              }}
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${accentByCategory[tech.category] ?? 'bg-electric'} shadow-[0_0_8px_currentColor]`}
+              />
+              {tech.label}
+            </motion.span>
+          </span>
+        )
+      })}
+    </motion.div>
+  )
+}
 
-      <motion.div
-        className="absolute inset-[18%] rounded-full bg-gradient-to-br from-cyan/25 via-transparent to-gold/18 blur-3xl"
-        animate={reduce ? undefined : { scale: [1, 1.1, 1], opacity: [0.4, 0.8, 0.4] }}
-        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-      />
+function TechOrbitStage() {
+  const reduce = useReducedMotion()
+  const outer = orbitTechs.slice(0, 8)
+  const middle = orbitTechs.slice(8, 15)
+  const inner = orbitTechs.slice(15)
 
-      {/* Network connection lines (SVG) */}
-      <svg
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-40"
-        viewBox="0 0 400 400"
-        fill="none"
-        aria-hidden
-      >
-        <path
-          d="M200 40 L80 180 L140 320 L260 320 L320 180 Z"
-          stroke="rgba(0,188,228,0.35)"
-          strokeWidth="1"
-          strokeDasharray="4 6"
-        />
-        <path d="M200 40 L200 200" stroke="rgba(214,166,79,0.35)" strokeWidth="1" />
-        <path d="M80 180 L320 180" stroke="rgba(0,188,228,0.25)" strokeWidth="1" />
-        <path d="M140 320 L200 200 L260 320" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
-        <circle cx="200" cy="200" r="4" fill="rgba(0,188,228,0.7)" />
-        <circle cx="200" cy="40" r="3" fill="rgba(214,166,79,0.8)" />
-        <circle cx="80" cy="180" r="3" fill="rgba(0,188,228,0.6)" />
-        <circle cx="320" cy="180" r="3" fill="rgba(0,188,228,0.6)" />
-        <circle cx="140" cy="320" r="3" fill="rgba(255,255,255,0.5)" />
-        <circle cx="260" cy="320" r="3" fill="rgba(255,255,255,0.5)" />
-      </svg>
-
-      {/* Floating network nodes */}
-      {networkNodes.map((pos, i) => (
-        <motion.span
-          key={i}
-          className="absolute z-10 h-2.5 w-2.5 rounded-full bg-cyan/80 shadow-[0_0_10px_rgba(0,188,228,0.7)]"
-          style={pos as CSSProperties}
-          animate={reduce ? undefined : { scale: [1, 1.35, 1], opacity: [0.55, 1, 0.55] }}
-          transition={{ duration: 2.4 + i * 0.25, repeat: Infinity, ease: 'easeInOut' }}
-        />
-      ))}
-
-      <div className="absolute inset-0 flex items-center justify-center">
+  return (
+    <div className="relative mx-auto w-full max-w-[34rem]">
+      <div className="relative aspect-square">
+        {/* ambient stage glow */}
+        <div className="pointer-events-none absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(40,123,255,0.18)_0%,rgba(150,91,255,0.12)_42%,transparent_70%)] blur-2xl" />
         <motion.div
-          className="relative z-10 flex w-[78%] flex-col items-center"
-          animate={reduce ? undefined : { y: [0, -8, 0] }}
+          className="pointer-events-none absolute inset-[12%] rounded-full bg-gradient-to-br from-electric/20 via-transparent to-purple/20 blur-xl"
+          animate={reduce ? undefined : { opacity: [0.45, 0.8, 0.45], scale: [1, 1.04, 1] }}
           transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <div className="relative flex flex-col items-center">
-            <img
-              src="/brand/logo-hd.png?v=3"
-              alt="Bari Digital Private Limited"
-              className="relative mx-auto h-auto w-full max-w-[280px] object-contain drop-shadow-[0_12px_36px_rgba(0,188,228,0.28)]"
-              width={280}
-              height={198}
-              decoding="async"
-            />
-            <div className="relative mt-6 grid w-full max-w-[300px] grid-cols-4 gap-1.5">
-              {[
-                { label: 'Web', Icon: Globe2 },
-                { label: 'Apps', Icon: Server },
-                { label: 'Cloud', Icon: Cloud },
-                { label: 'Secure', Icon: Shield },
-              ].map(({ label, Icon }) => (
-                <div
-                  key={label}
-                  className="rounded-xl border border-white/10 bg-white/[0.05] px-1.5 py-2 text-center backdrop-blur-sm"
-                >
-                  <Icon className="mx-auto mb-1 h-3.5 w-3.5 text-cyan" />
-                  <p className="text-[10px] font-semibold tracking-wide text-white/90">{label}</p>
-                </div>
-              ))}
-            </div>
-            <div className="relative mt-2 grid w-full max-w-[300px] grid-cols-3 gap-1.5">
-              {[
-                { label: 'Network', Icon: Network },
-                { label: 'Database', Icon: Database },
-                { label: 'Connectivity', Icon: Wifi },
-              ].map(({ label, Icon }) => (
-                <div
-                  key={label}
-                  className="rounded-xl border border-white/10 bg-white/[0.04] px-1.5 py-2 text-center backdrop-blur-sm"
-                >
-                  <Icon className="mx-auto mb-1 h-3.5 w-3.5 text-gold" />
-                  <p className="text-[10px] font-semibold tracking-wide text-white/85">{label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
+        />
+
+        {/* decorative orbit tracks */}
+        <div className="pointer-events-none absolute inset-[4%] rounded-full border border-electric/15" />
+        <div className="pointer-events-none absolute inset-[14%] rounded-full border border-dashed border-purple/20" />
+        <div className="pointer-events-none absolute inset-[24%] rounded-full border border-cyan/15" />
+        <motion.div
+          className="pointer-events-none absolute inset-[4%] rounded-full"
+          style={{
+            background:
+              'conic-gradient(from 0deg, transparent 0deg, rgba(40,123,255,0.35) 40deg, transparent 90deg, transparent 180deg, rgba(150,91,255,0.3) 220deg, transparent 280deg)',
+            maskImage: 'radial-gradient(circle, transparent 66%, black 67%, black 69%, transparent 70%)',
+            WebkitMaskImage:
+              'radial-gradient(circle, transparent 66%, black 67%, black 69%, transparent 70%)',
+          }}
+          animate={reduce ? undefined : { rotate: 360 }}
+          transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
+        />
+
+        {/* sphere */}
+        <div className="absolute inset-[22%] overflow-hidden rounded-full">
+          <div className="absolute inset-0 rounded-full bg-gradient-to-b from-white/10 to-transparent" />
+          <LazySphereBoundary>
+            <Suspense fallback={<SphereFallback />}>
+              <HeroSphere />
+            </Suspense>
+          </LazySphereBoundary>
+        </div>
+
+        {/* soft base reflection */}
+        <div className="pointer-events-none absolute bottom-[8%] left-1/2 h-8 w-[55%] -translate-x-1/2 rounded-[100%] bg-purple/20 blur-2xl" />
+
+        <div className="hidden sm:block">
+          <OrbitPills items={outer} radius={48} duration={52} />
+          <OrbitPills items={middle} radius={38} duration={38} reverse />
+          <OrbitPills items={inner} radius={28} duration={28} size="sm" />
+        </div>
       </div>
 
-      {techChips.map((chip, i) => (
-        <motion.span
-          key={chip.label}
-          className="absolute z-20 rounded-full border border-white/15 bg-navy-light/75 px-2.5 py-1 text-[10px] font-medium text-white/85 backdrop-blur sm:text-[11px]"
-          style={chip.style}
-          animate={reduce ? undefined : { y: [0, -6, 0] }}
-          transition={{ duration: 3.8 + i * 0.22, repeat: Infinity, ease: 'easeInOut' }}
+      {/* mobile-friendly tech strip under visual */}
+      <div className="mt-3 overflow-hidden sm:hidden">
+        <motion.div
+          className="flex w-max gap-2"
+          animate={reduce ? undefined : { x: ['0%', '-50%'] }}
+          transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
         >
-          {chip.label}
-        </motion.span>
-      ))}
+          {[...orbitTechs, ...orbitTechs].map((tech, i) => (
+            <span
+              key={`${tech.label}-${i}`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 py-1 text-[11px] font-medium text-text shadow-soft backdrop-blur"
+            >
+              <span className={`h-1.5 w-1.5 rounded-full ${accentByCategory[tech.category] ?? 'bg-electric'}`} />
+              {tech.label}
+            </span>
+          ))}
+        </motion.div>
+      </div>
     </div>
   )
 }
 
 export function Hero() {
   return (
-    <section className="relative min-h-[100svh] overflow-hidden gradient-navy text-white">
-      <div className="pointer-events-none absolute inset-0 gradient-mesh opacity-35" />
-      <div className="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-cyan/15 blur-3xl" />
-      <div className="pointer-events-none absolute -right-16 bottom-10 h-80 w-80 rounded-full bg-gold/12 blur-3xl" />
+    <section className="relative min-h-[100svh] overflow-hidden gradient-hero text-text">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 gradient-mesh opacity-25" />
+        <div className="absolute left-[-12%] top-[12%] h-[32rem] w-[32rem] rounded-full bg-electric/12 blur-[110px]" />
+        <div className="absolute bottom-[0%] right-[-10%] h-[28rem] w-[28rem] rounded-full bg-purple/14 blur-[120px]" />
+        <div className="absolute left-[40%] top-[55%] h-72 w-72 -translate-x-1/2 rounded-full bg-cyan/10 blur-[90px]" />
+      </div>
 
-      <div className="relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-12 px-4 pb-20 pt-28 md:px-6 lg:grid-cols-2 lg:gap-10 lg:px-8 lg:pt-24">
-        <div>
+      <div className="relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-10 px-4 pb-16 pt-28 md:gap-12 md:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-2 lg:px-8 lg:pt-24">
+        <div className="relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 backdrop-blur-md"
+            className="inline-flex items-center gap-2.5 rounded-full border border-border/80 bg-card/70 px-3.5 py-1.5 shadow-soft backdrop-blur-xl"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_10px_#00BCE4]" />
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">
-              Bari Digital Private Limited
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inset-0 animate-ping rounded-full bg-cyan/70" />
+              <span className="relative h-2 w-2 rounded-full bg-cyan shadow-[0_0_10px_#22D3EE]" />
+            </span>
+            <span className="font-mono-label text-[0.62rem] text-purple">
+              <span className="opacity-55">//</span> {siteConfig.shortName}
             </span>
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 max-w-xl font-display text-4xl font-extrabold leading-[1.08] text-white text-balance sm:text-5xl lg:text-[3.35rem]"
+            transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-7 max-w-xl font-display text-[2.35rem] font-bold leading-[1.08] tracking-[-0.03em] text-balance sm:text-5xl lg:text-[3.35rem]"
           >
-            Transforming Ideas Into Digital Excellence
+            <span className="brand-gradient-text">{siteConfig.headline}</span>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg"
+            className="mt-5 max-w-lg text-[0.98rem] leading-relaxed text-text-muted sm:text-lg"
           >
-            {siteConfig.description}
+            {siteConfig.heroDescription}
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 flex flex-wrap gap-3"
+            className="mt-8 flex flex-wrap items-center gap-3"
           >
-            <Button to="/services" variant="primary" size="lg">
+            <Button
+              to="/services"
+              variant="primary"
+              size="lg"
+              className="shadow-[0_12px_34px_rgba(40,123,255,0.32)] transition-transform duration-300 hover:-translate-y-0.5"
+            >
               Explore Our Services
               <ArrowRight size={18} />
             </Button>
-            <Button to="/quote" variant="outline-light" size="lg">
+            <Button
+              to="/quote"
+              variant="outline"
+              size="lg"
+              className="bg-card/55 backdrop-blur-md transition-transform duration-300 hover:-translate-y-0.5"
+            >
               Start Your Project
             </Button>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 flex flex-wrap items-center gap-2"
+          >
+            {['Web', 'Apps', 'Cloud', 'AI', 'SEO'].map((item) => (
+              <span
+                key={item}
+                className="rounded-full border border-border bg-card/60 px-3 py-1 text-xs font-medium text-text-muted backdrop-blur"
+              >
+                {item}
+              </span>
+            ))}
           </motion.div>
 
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            className="mt-8 inline-flex items-center gap-2 text-sm text-white/55"
+            transition={{ duration: 0.7, delay: 0.45 }}
+            className="mt-7 inline-flex items-center gap-2 text-sm text-text-muted"
           >
-            <Sparkles size={16} className="text-gold" />
-            {siteConfig.trustLine}
+            <Sparkles size={15} className="text-purple" />
+            {siteConfig.tagline}
           </motion.p>
         </div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="relative"
+          initial={{ opacity: 0, scale: 0.96, y: 12 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.85, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+          className="relative w-full"
         >
-          <TechVisual />
+          <TechOrbitStage />
         </motion.div>
       </div>
     </section>

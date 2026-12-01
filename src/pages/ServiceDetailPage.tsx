@@ -28,21 +28,21 @@ export function ServiceDetailPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-surface">
+      <section className="py-16 bg-bg">
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8 grid gap-10 lg:grid-cols-2">
           <AnimatedSection>
-            <h2 className="font-display text-2xl font-semibold text-navy">Features</h2>
+            <h2 className="font-display text-2xl font-semibold text-text">Features</h2>
             <ul className="mt-4 space-y-2">
               {service.offerings.map((o) => (
-                <li key={o} className="text-muted">• {o}</li>
+                <li key={o} className="text-text-muted">• {o}</li>
               ))}
             </ul>
           </AnimatedSection>
           <AnimatedSection delay={0.08}>
-            <h2 className="font-display text-2xl font-semibold text-navy">Technologies Used</h2>
+            <h2 className="font-display text-2xl font-semibold text-text">Technologies Used</h2>
             <div className="mt-4 flex flex-wrap gap-2">
               {service.technologies.map((t) => (
-                <span key={t} className="rounded-full bg-surface-alt border border-border px-3 py-1 text-sm">
+                <span key={t} className="rounded-full bg-bg-secondary border border-border px-3 py-1 text-sm">
                   {t}
                 </span>
               ))}
@@ -51,21 +51,21 @@ export function ServiceDetailPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-surface-alt">
+      <section className="py-16 bg-bg-secondary">
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8 grid gap-10 lg:grid-cols-2">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-navy">Benefits</h2>
+            <h2 className="font-display text-2xl font-semibold text-text">Benefits</h2>
             <ul className="mt-4 space-y-2">
               {service.benefits.map((b) => (
-                <li key={b} className="text-muted">• {b}</li>
+                <li key={b} className="text-text-muted">• {b}</li>
               ))}
             </ul>
           </div>
           <div>
-            <h2 className="font-display text-2xl font-semibold text-navy">Development Process</h2>
+            <h2 className="font-display text-2xl font-semibold text-text">Development Process</h2>
             <ol className="mt-4 space-y-3">
               {service.process.map((p, i) => (
-                <li key={p} className="flex gap-3 text-muted">
+                <li key={p} className="flex gap-3 text-text-muted">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-xs text-cyan">
                     {i + 1}
                   </span>
@@ -77,14 +77,14 @@ export function ServiceDetailPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-surface">
+      <section className="py-16 bg-bg">
         <div className="mx-auto max-w-3xl px-4 md:px-6">
-          <h2 className="font-display text-2xl font-semibold text-navy text-center">FAQs</h2>
+          <h2 className="font-display text-2xl font-semibold text-text text-center">FAQs</h2>
           <div className="mt-8 space-y-4">
             {service.faqs.map((faq) => (
-              <details key={faq.q} className="rounded-xl border border-border bg-surface-alt p-5">
-                <summary className="cursor-pointer font-medium text-navy">{faq.q}</summary>
-                <p className="mt-3 text-sm text-muted leading-relaxed">{faq.a}</p>
+              <details key={faq.q} className="rounded-xl border border-border bg-bg-secondary p-5">
+                <summary className="cursor-pointer font-medium text-text">{faq.q}</summary>
+                <p className="mt-3 text-sm text-text-muted leading-relaxed">{faq.a}</p>
               </details>
             ))}
           </div>

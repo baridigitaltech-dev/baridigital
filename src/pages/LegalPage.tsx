@@ -25,10 +25,10 @@ function LegalShell({ title, path, body }: { title: string; path: string; body: 
   return (
     <>
       <SEO title={title} description={`${title} for ${siteConfig.name}`} path={path} />
-      <section className="pt-32 pb-20 bg-surface">
+      <section className="pt-32 pb-20 bg-bg">
         <div className="mx-auto max-w-3xl px-4 md:px-6">
-          <h1 className="font-display text-4xl font-bold text-navy">{title}</h1>
-          <p className="mt-6 text-muted leading-relaxed">{body}</p>
+          <h1 className="font-display text-4xl font-bold text-text">{title}</h1>
+          <p className="mt-6 text-text-muted leading-relaxed">{body}</p>
         </div>
       </section>
     </>

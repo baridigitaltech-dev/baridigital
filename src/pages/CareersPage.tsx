@@ -47,7 +47,7 @@ export function CareersPage() {
       <SEO title="Careers" description="Join Bari Digital Private Limited. View openings and apply with your resume." path="/careers" />
       <section className="gradient-navy pt-32 pb-16 text-white">
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">Careers</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-purple">Careers</p>
           <h1 className="mt-3 font-display text-4xl font-bold md:text-5xl text-white">Build With Us</h1>
           <p className="mt-4 max-w-2xl text-white/70">
             We're always interested in talented people who care about craft, clarity, and client success.
@@ -55,28 +55,28 @@ export function CareersPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-surface">
+      <section className="py-20 bg-bg">
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <AnimatedSection>
             <SectionHeading eyebrow="Open Roles" title="Current Openings" />
           </AnimatedSection>
 
           {openings.length === 0 ? (
-            <div className="mx-auto max-w-2xl rounded-2xl border border-dashed border-border bg-surface-alt p-10 text-center">
-              <p className="font-display text-xl font-semibold text-navy">No active openings right now</p>
-              <p className="mt-2 text-sm text-muted">
+            <div className="mx-auto max-w-2xl rounded-2xl border border-dashed border-border bg-bg-secondary p-10 text-center">
+              <p className="font-display text-xl font-semibold text-text">No active openings right now</p>
+              <p className="mt-2 text-sm text-text-muted">
                 You can still share your profile below. We'll reach out when a suitable role opens.
               </p>
             </div>
           ) : (
             <div className="space-y-4">
               {openings.map((job) => (
-                <div key={job.id} className="rounded-2xl border border-border bg-white p-6">
-                  <h3 className="font-display text-xl font-semibold text-navy">{job.title}</h3>
+                <div key={job.id} className="rounded-2xl border border-border bg-card p-6">
+                  <h3 className="font-display text-xl font-semibold text-text">{job.title}</h3>
                   <p className="mt-1 text-sm text-cyan">
                     {job.employmentType} · {job.location}
                   </p>
-                  <p className="mt-3 text-sm text-muted">{job.description}</p>
+                  <p className="mt-3 text-sm text-text-muted">{job.description}</p>
                 </div>
               ))}
             </div>
@@ -84,13 +84,13 @@ export function CareersPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-surface-alt">
+      <section className="py-20 bg-bg-secondary">
         <div className="mx-auto max-w-2xl px-4 md:px-6">
-          <h2 className="font-display text-2xl font-semibold text-navy text-center">Candidate Application</h2>
+          <h2 className="font-display text-2xl font-semibold text-text text-center">Candidate Application</h2>
           {status === 'success' ? (
             <p className="mt-6 text-center text-cyan">Application received. Thank you for your interest.</p>
           ) : (
-            <form onSubmit={onSubmit} className="mt-8 space-y-4 rounded-2xl border border-border bg-white p-6">
+            <form onSubmit={onSubmit} className="mt-8 space-y-4 rounded-2xl border border-border bg-card p-6">
               <input
                 className="w-full rounded-xl border border-border px-4 py-2.5 text-sm"
                 placeholder="Full name *"
@@ -117,7 +117,7 @@ export function CareersPage() {
                 value={form.coverLetter}
                 onChange={(e) => setForm({ ...form, coverLetter: e.target.value })}
               />
-              <label className="block text-sm text-navy">
+              <label className="block text-sm text-text">
                 Resume upload *
                 <input
                   type="file"

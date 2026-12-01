@@ -10,7 +10,7 @@ type Props = {
 export function SEO({ title, description, path = '/' }: Props) {
   const fullTitle = title
     ? `${title} | ${siteConfig.shortName}`
-    : `${siteConfig.name} | IT & Digital Solutions`
+    : `${siteConfig.name} | ${siteConfig.tagline}`
   const desc = description || siteConfig.description
   const url = `https://baridigital.com${path}`
 
@@ -35,8 +35,16 @@ export function SEO({ title, description, path = '/' }: Props) {
           url: 'https://baridigital.com',
           description: siteConfig.description,
           email: siteConfig.email,
-          telephone: siteConfig.phone,
+          telephone: siteConfig.phone || undefined,
           slogan: siteConfig.tagline,
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: '1865, Rajdanga Main Road',
+            addressLocality: 'Kolkata',
+            postalCode: '700107',
+            addressRegion: 'West Bengal',
+            addressCountry: 'IN',
+          },
         })}
       </script>
     </Helmet>
