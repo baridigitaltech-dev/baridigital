@@ -1,29 +1,70 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { Mail, MapPin, Phone } from 'lucide-react'
-import { Logo } from '@/components/brand/Logo'
+import { motion, useReducedMotion } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
+import { CalendlyButton } from '@/components/calendly/CalendlyButton'
+import { JumpingText } from '@/components/ui/JumpingText'
+import { StretchyMegaBrand } from '@/components/ui/StretchyMegaBrand'
 import { footerLinks, siteConfig } from '@/data/site'
-import { services } from '@/data/services'
+import { duration, easeOutExpo } from '@/lib/motion'
 
-function SocialIcon({ label }: { label: string }) {
+const mainMenu = [
+  { label: 'Work', href: '/work' },
+  { label: 'About us', href: '/about' },
+  { label: 'Services', href: '/services' },
+  { label: 'Contact', href: '/contact' },
+]
+
+const talkBtn =
+  '!rounded-full !border-0 !bg-black !px-5 !py-2.5 !text-sm !font-semibold !text-white shadow-none transition-transform duration-300 hover:!-translate-y-0.5 hover:!bg-black/90 hover:!text-white'
+
+function FooterJumpLink({
+  to,
+  href,
+  label,
+  external,
+  withArrow,
+}: {
+  to?: string
+  href?: string
+  label: string
+  external?: boolean
+  withArrow?: boolean
+}) {
+  const className =
+    'footer-jump-link inline-flex items-center gap-1.5 text-[0.95rem] font-medium text-white/92 transition-colors duration-300 hover:text-white'
+
+  const inner = (
+    <>
+      <JumpingText text={label} />
+      {withArrow ? <ArrowUpRight size={14} aria-hidden /> : null}
+    </>
+  )
+
+  if (to) {
+    return (
+      <Link to={to} className={className} aria-label={label}>
+        {inner}
+      </Link>
+    )
+  }
+
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
-      {label === 'LinkedIn' && (
-        <path d="M6.94 8.5H3.75V20h3.19V8.5zM5.34 3.5a1.85 1.85 0 100 3.7 1.85 1.85 0 000-3.7zM20.25 20h-3.18v-5.6c0-1.34-.02-3.05-1.86-3.05-1.86 0-2.15 1.45-2.15 2.95V20H9.88V8.5h3.05v1.57h.04c.43-.8 1.47-1.65 3.02-1.65 3.23 0 3.82 2.13 3.82 4.9V20z" />
-      )}
-      {label === 'Instagram' && (
-        <path d="M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zm0 2a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2H7zm5 2.8A4.2 4.2 0 1112 16.2 4.2 4.2 0 0112 7.8zm0 2a2.2 2.2 0 100 4.4 2.2 2.2 0 000-4.4zm5.15-2.55a1 1 0 110 2 1 1 0 010-2z" />
-      )}
-      {label === 'Facebook' && (
-        <path d="M14.5 8.5V6.8c0-.7.5-1.1 1.2-1.1H17V3h-2.4C11.9 3 11 5 11 6.6v1.9H9v2.7h2V21h3.5v-9.8h2.4l.6-2.7h-3z" />
-      )}
-      {label === 'GitHub' && (
-        <path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.7.11 2.5.33 1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z" />
-      )}
-    </svg>
+    <a
+      href={href}
+      aria-label={label}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noreferrer' : undefined}
+      className={className}
+    >
+      {inner}
+    </a>
   )
 }
 
 export function Footer() {
+  const footerRef = useRef<HTMLElement>(null)
+  const reduce = useReducedMotion()
   const socials = [
     { href: siteConfig.social.linkedin, label: 'LinkedIn' },
     { href: siteConfig.social.instagram, label: 'Instagram' },
@@ -31,103 +72,157 @@ export function Footer() {
     { href: siteConfig.social.github, label: 'GitHub' },
   ].filter((s) => Boolean(s.href))
 
+  const extras = footerLinks.filter((l) =>
+    ['/pricing', '/careers'].includes(l.href),
+  )
+
+  const contactItems =
+    socials.length > 0
+      ? socials
+      : [
+          { href: `mailto:${siteConfig.email}`, label: 'Email' },
+          { href: '/contact', label: 'Contact' },
+        ]
+
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-bg-secondary text-text">
-      <div className="pointer-events-none absolute inset-0 gradient-mesh opacity-30" />
-      <div className="pointer-events-none absolute -left-20 bottom-0 h-56 w-56 rounded-full bg-electric/10 blur-3xl" />
-      <div className="pointer-events-none absolute -right-16 top-10 h-48 w-48 rounded-full bg-purple/10 blur-3xl" />
-      <div className="relative mx-auto max-w-7xl px-4 py-16 md:px-6 lg:px-8">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
-          <div className="lg:col-span-1">
-            <Logo size="lg" />
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-text-muted">
-              {siteConfig.tagline} We help businesses innovate, develop, and grow with premium digital solutions.
-            </p>
-            {socials.length > 0 && (
-              <div className="mt-6 flex gap-3">
-                {socials.map(({ href, label }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={label}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card/40 text-text-muted transition-all hover:-translate-y-0.5 hover:border-electric hover:text-electric"
-                  >
-                    <SocialIcon label={label} />
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
+    <footer ref={footerRef} className="footer-studio relative overflow-x-clip text-white">
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.12]"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M25 45c35-22 55 12 78-6s42 28 58 6' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M35 135c28 16 48-22 74-6s38-32 54-12' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='155' cy='55' r='9' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M60 90c18 8 30-14 48-4' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")`,
+          backgroundSize: '240px 240px',
+        }}
+        aria-hidden
+      />
+      <div className="pointer-events-none absolute -left-28 top-8 h-72 w-72 rounded-full bg-black/15 blur-3xl" />
+      <div className="pointer-events-none absolute -right-20 bottom-48 h-80 w-80 rounded-full bg-white/15 blur-3xl" />
 
-          <div>
-            <h3 className="font-mono-label text-xs text-cyan">Quick Links</h3>
-            <ul className="mt-4 space-y-2">
-              {footerLinks.slice(0, 5).map((link) => (
+      <div className="relative mx-auto max-w-[96rem] px-5 pt-16 sm:px-8 md:pt-24 lg:px-12 xl:px-16">
+        <div className="grid gap-12 lg:grid-cols-[1.45fr_0.65fr_0.8fr_0.85fr] lg:gap-10">
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: duration.slow, ease: easeOutExpo }}
+          >
+            <h2 className="max-w-lg font-display text-[clamp(2rem,4.6vw,3.75rem)] font-bold leading-[1.08] tracking-[-0.045em] text-white">
+              Okay, that&apos;s enough website
+            </h2>
+            <div className="mt-7">
+              <CalendlyButton showIcon={false} variant="secondary" size="md" className={talkBtn}>
+                Let&apos;s Talk
+                <ArrowUpRight size={16} aria-hidden />
+              </CalendlyButton>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: duration.slow, delay: 0.06, ease: easeOutExpo }}
+          >
+            <p className="font-display text-[1.05rem] font-semibold text-white">Main Menu</p>
+            <ul className="mt-5 space-y-2.5">
+              {mainMenu.map((link) => (
                 <li key={link.href}>
-                  <Link to={link.href} className="text-sm text-text-muted transition-colors hover:text-text">
-                    {link.label}
-                  </Link>
+                  <FooterJumpLink to={link.href} label={link.label} />
+                </li>
+              ))}
+              {extras.map((link) => (
+                <li key={link.href}>
+                  <FooterJumpLink to={link.href} label={link.label} />
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
-          <div>
-            <h3 className="font-mono-label text-xs text-cyan">Services</h3>
-            <ul className="mt-4 space-y-2">
-              {services.slice(0, 4).map((service) => (
-                <li key={service.slug}>
-                  <Link
-                    to={`/services/${service.slug}`}
-                    className="text-sm text-text-muted transition-colors hover:text-text"
-                  >
-                    {service.title}
-                  </Link>
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: duration.slow, delay: 0.1, ease: easeOutExpo }}
+          >
+            <p className="font-display text-[1.05rem] font-semibold text-white">Schedule</p>
+            <p className="mt-5 text-[0.95rem] leading-relaxed text-white/92">
+              Monday–Friday
+              <br />
+              10:00–19:00 IST
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-white/78">
+              India · Ireland
+              <br />
+              UK · Canada
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: duration.slow, delay: 0.14, ease: easeOutExpo }}
+          >
+            <CalendlyButton showIcon={false} variant="secondary" size="md" className={talkBtn}>
+              Let&apos;s Talk
+              <ArrowUpRight size={16} aria-hidden />
+            </CalendlyButton>
+            <ul className="mt-6 space-y-2.5">
+              {contactItems.map((item) => (
+                <li key={item.label}>
+                  {item.href.startsWith('/') ? (
+                    <FooterJumpLink to={item.href} label={item.label} withArrow />
+                  ) : (
+                    <FooterJumpLink
+                      href={item.href}
+                      label={item.label}
+                      external={item.href.startsWith('http')}
+                      withArrow
+                    />
+                  )}
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div>
-            <h3 className="font-mono-label text-xs text-cyan">Contact</h3>
-            <ul className="mt-4 space-y-3 text-sm text-text-muted">
-              <li className="flex gap-2">
-                <Mail size={16} className="mt-0.5 shrink-0 text-electric" />
-                <a href={`mailto:${siteConfig.email}`} className="hover:text-text">
-                  {siteConfig.email}
-                </a>
-              </li>
-              {siteConfig.phone && (
-                <li className="flex gap-2">
-                  <Phone size={16} className="mt-0.5 shrink-0 text-electric" />
-                  <a href={`tel:${siteConfig.phone.replace(/\s/g, '')}`} className="hover:text-text">
-                    {siteConfig.phone}
-                  </a>
-                </li>
-              )}
-              <li className="flex gap-2">
-                <MapPin size={16} className="mt-0.5 shrink-0 text-electric" />
-                <span>{siteConfig.address}</span>
-              </li>
-            </ul>
-          </div>
+          </motion.div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {siteConfig.copyrightYear} {siteConfig.name}. All rights reserved.
+        <div className="mt-16 grid gap-8 border-t border-white/25 pt-9 md:grid-cols-[1.25fr_1fr_0.85fr] md:items-end lg:mt-20">
+          <div>
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-white/68">
+              Email us
+            </p>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              aria-label={siteConfig.email}
+              className="footer-jump-link mt-2 inline-block font-display text-xl font-semibold tracking-[-0.02em] text-white sm:text-2xl"
+            >
+              <JumpingText text={siteConfig.email} />
+            </a>
+            <p className="mt-5 text-xs text-white/62">
+              © Copyright {siteConfig.copyrightYear} — {siteConfig.shortName}
+            </p>
+          </div>
+
+          <p className="max-w-xs text-[0.95rem] leading-relaxed text-white/88 md:justify-self-center md:text-center">
+            Handmade by humans.
+            <br />
+            Well, digitally.
           </p>
-          <div className="flex gap-4">
-            <Link to="/privacy" className="hover:text-text">
-              Privacy Policy
-            </Link>
-            <Link to="/terms" className="hover:text-text">
-              Terms & Conditions
-            </Link>
-          </div>
+
+          <p className="text-[0.95rem] leading-relaxed text-white/88 md:text-right">
+            Kolkata / India
+          </p>
         </div>
+
+        <div className="mt-5 flex flex-wrap gap-5 text-xs text-white/55">
+          <FooterJumpLink to="/privacy" label="Privacy Policy" />
+          <FooterJumpLink to="/terms" label="Terms & Conditions" />
+        </div>
+
+        <StretchyMegaBrand
+          text="Bari Digital"
+          className="mt-8 md:mt-10"
+          scrollTarget={footerRef}
+        />
       </div>
     </footer>
   )

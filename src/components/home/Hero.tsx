@@ -1,35 +1,54 @@
-import { Component, lazy, Suspense, type ReactNode } from 'react'
+import { Component, lazy, Suspense, type CSSProperties, type ReactNode } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { CalendlyButton } from '@/components/calendly/CalendlyButton'
-import { siteConfig, techStack } from '@/data/site'
+import { ConstellationField } from '@/components/ui/ConstellationField'
+import { siteConfig } from '@/data/site'
 import { duration, easeOutExpo, staggerFast } from '@/lib/motion'
 
 const HeroSphere = lazy(() =>
   import('@/components/3d/HeroSphere').then((m) => ({ default: m.HeroSphere })),
 )
 
-const orbitLabelMap: Record<string, string> = {
-  'Tailwind CSS': 'Tailwind',
-  PostgreSQL: 'Postgres',
-  'Express.js': 'Express',
-  'React Native': 'RN',
-  JavaScript: 'JS',
-  TypeScript: 'TS',
-  Analytics: 'GA',
+type OrbitLogo = { label: string; logo: string; angle: number }
+
+function evenlySpaced(items: Omit<OrbitLogo, 'angle'>[]): OrbitLogo[] {
+  const step = 360 / items.length
+  return items.map((item, i) => ({ ...item, angle: i * step }))
 }
 
-const orbitTechs = techStack.map((t) => ({
-  label: orbitLabelMap[t.name] ?? t.name,
-  category: t.category,
-}))
+/** Outer ring — main stack */
+const outerOrbitLogos = evenlySpaced([
+  { label: 'React', logo: '/logos/react.svg' },
+  { label: 'TypeScript', logo: '/logos/typescript.svg' },
+  { label: 'Next.js', logo: '/logos/nextjs.svg' },
+  { label: 'Flutter', logo: '/logos/flutter.svg' },
+  { label: 'AWS', logo: '/logos/aws.svg' },
+  { label: 'Figma', logo: '/logos/figma.svg' },
+  { label: 'Docker', logo: '/logos/docker.svg' },
+  { label: 'OpenAI', logo: '/logos/openai.svg' },
+])
+
+/** Inner ring — supporting stack (counter-orbit) */
+const innerOrbitLogos = evenlySpaced([
+  { label: 'Node.js', logo: '/logos/nodejs.svg' },
+  { label: 'Postgres', logo: '/logos/postgres.svg' },
+  { label: 'MongoDB', logo: '/logos/mongodb.svg' },
+  { label: 'Vite', logo: '/logos/vite.svg' },
+  { label: 'Tailwind', logo: '/logos/tailwind.svg' },
+  { label: 'Python', logo: '/logos/python.svg' },
+  { label: 'Firebase', logo: '/logos/firebase.svg' },
+  { label: 'Git', logo: '/logos/git.svg' },
+])
+
+const allOrbitLogos = [...outerOrbitLogos, ...innerOrbitLogos]
 
 function SphereFallback() {
   return (
     <div className="relative mx-auto aspect-square h-full w-full">
-      <div className="absolute inset-[12%] animate-pulse rounded-full bg-gradient-to-br from-electric/35 via-purple/30 to-cyan/20 blur-2xl" />
-      <div className="absolute inset-[28%] rounded-full border border-electric/20 bg-gradient-to-br from-purple/40 to-electric/30" />
+      <div className="absolute inset-[10%] animate-pulse rounded-full bg-gradient-to-br from-electric/25 via-[#d4af37]/15 to-cyan/15 blur-3xl" />
+      <div className="absolute inset-[28%] rounded-full border border-white/10 bg-gradient-to-br from-white/8 to-transparent" />
     </div>
   )
 }
@@ -45,100 +64,91 @@ class LazySphereBoundary extends Component<{ children: ReactNode }, { failed: bo
   }
 }
 
-function OrbitPills({
+/** GPU CSS orbit — silky smooth, logos stay upright via reverse spin */
+function LogoOrbitRing({
   items,
-  radius,
-  duration,
-  reverse,
+  radiusCqi,
+  durationSec,
+  reverse = false,
   size = 'md',
 }: {
-  items: typeof orbitTechs
-  radius: number
-  duration: number
+  items: OrbitLogo[]
+  radiusCqi: number
+  durationSec: number
   reverse?: boolean
   size?: 'sm' | 'md'
 }) {
-  const reduce = useReducedMotion()
-
   return (
-    <motion.div
-      className="absolute inset-0"
-      animate={reduce ? undefined : { rotate: reverse ? -360 : 360 }}
-      transition={{ duration, repeat: Infinity, ease: 'linear' }}
+    <div
+      className={`hero-logo-orbit ${reverse ? 'hero-logo-orbit--reverse' : 'hero-logo-orbit--cw'}`}
+      style={{ '--orbit-duration': `${durationSec}s` } as CSSProperties}
     >
-      {items.map((tech, i) => {
-        const angle = (i / items.length) * Math.PI * 2 - Math.PI / 2
-        const x = 50 + radius * Math.cos(angle)
-        const y = 50 + radius * Math.sin(angle)
-        const delay = i * 0.12
-
-        return (
-          <span
-            key={tech.label}
-            className="absolute"
-            style={{ left: `${x}%`, top: `${y}%`, transform: 'translate(-50%, -50%)' }}
-          >
-            <motion.span
-              className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#d4af37]/35 bg-card/90 font-semibold tracking-wide shadow-[0_8px_24px_rgba(212,175,55,0.12)] backdrop-blur-xl ${
-                size === 'sm' ? 'px-2 py-0.5 text-[9px]' : 'px-2.5 py-1 text-[10px]'
-              }`}
-              animate={
-                reduce
-                  ? undefined
-                  : {
-                      rotate: reverse ? 360 : -360,
-                      y: [0, -3, 0, 2, 0],
-                    }
-              }
-              transition={{
-                rotate: { duration, repeat: Infinity, ease: 'linear' },
-                y: { duration: 3.6 + (i % 3), repeat: Infinity, ease: 'easeInOut', delay },
-              }}
+      {items.map((tech) => (
+        <div
+          key={tech.label}
+          className="hero-logo-orbit__arm"
+          style={
+            {
+              '--orbit-angle': `${tech.angle}deg`,
+              '--orbit-radius': `${radiusCqi}cqi`,
+            } as CSSProperties
+          }
+        >
+          <div className="hero-logo-orbit__face">
+            <span
+              className={`hero-tech-chip hero-tech-chip--logo ${size === 'sm' ? 'hero-tech-chip--logo-sm' : ''}`}
+              title={tech.label}
+              aria-label={tech.label}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-br from-[#fff4c2] to-[#d4af37] shadow-[0_0_8px_rgba(212,175,55,0.7)]" />
-              <span className="gold-gradient-text">{tech.label}</span>
-            </motion.span>
-          </span>
-        )
-      })}
-    </motion.div>
+              <img
+                src={tech.logo}
+                alt=""
+                className="hero-tech-chip__logo"
+                width={size === 'sm' ? 18 : 22}
+                height={size === 'sm' ? 18 : 22}
+                draggable={false}
+                loading="eager"
+                decoding="async"
+              />
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
   )
 }
 
 function TechOrbitStage() {
   const reduce = useReducedMotion()
-  const outer = orbitTechs.slice(0, 8)
-  const middle = orbitTechs.slice(8, 15)
-  const inner = orbitTechs.slice(15)
 
   return (
-    <div className="relative mx-auto w-full max-w-[20rem] sm:max-w-[28rem] lg:max-w-[34rem]">
-      <div className="relative mx-auto aspect-square w-full max-w-[18rem] sm:max-w-none">
-        <div className="pointer-events-none absolute inset-[6%] rounded-full bg-[radial-gradient(circle,var(--glow-blue)_0%,var(--glow-purple)_42%,transparent_70%)] blur-2xl" />
+    <div className="relative mx-auto w-full max-w-[22rem] sm:max-w-[30rem] lg:max-w-[34rem]">
+      <div className="hero-orbit-stage relative mx-auto aspect-square w-full">
+        {/* Soft site-matched bloom — restrained so it blends into the dark hero */}
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.12)_0%,rgba(212,175,55,0.04)_42%,transparent_70%)] blur-2xl" />
         <motion.div
-          className="pointer-events-none absolute inset-[12%] rounded-full bg-gradient-to-br from-electric/20 via-transparent to-purple/20 blur-xl"
-          animate={reduce ? undefined : { opacity: [0.45, 0.8, 0.45], scale: [1, 1.04, 1] }}
-          transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[54%] w-[54%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-cyan-300/8 via-transparent to-[#d4af37]/6 blur-xl"
+          animate={reduce ? undefined : { opacity: [0.35, 0.55, 0.35], scale: [1, 1.03, 1] }}
+          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
         />
 
-        <div className="pointer-events-none absolute inset-[4%] rounded-full border border-electric/15" />
-        <div className="pointer-events-none absolute inset-[14%] hidden rounded-full border border-dashed border-purple/20 sm:block" />
-        <div className="pointer-events-none absolute inset-[24%] hidden rounded-full border border-cyan/15 sm:block" />
-        <motion.div
-          className="pointer-events-none absolute inset-[4%] hidden rounded-full sm:block"
+        {/* Dual orbital path rings — CSS only (no JS spin) */}
+        <div className="pointer-events-none absolute left-1/2 top-1/2 z-[1] h-[90%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-300/14" />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 z-[1] h-[72%] w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#d4af37]/22" />
+        <div
+          className="hero-orbit-sheen pointer-events-none absolute left-1/2 top-1/2 z-[1] hidden h-[90%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full sm:block"
           style={{
             background:
-              'conic-gradient(from 0deg, transparent 0deg, color-mix(in srgb, var(--electric) 45%, transparent) 40deg, transparent 90deg, transparent 180deg, color-mix(in srgb, var(--purple) 40%, transparent) 220deg, transparent 280deg)',
-            maskImage: 'radial-gradient(circle, transparent 66%, black 67%, black 69%, transparent 70%)',
+              'conic-gradient(from 120deg, transparent 0deg, rgba(34,211,238,0.28) 28deg, transparent 70deg, transparent 200deg, rgba(212,175,55,0.22) 230deg, transparent 280deg)',
+            maskImage:
+              'radial-gradient(circle, transparent 68%, black 69%, black 70.5%, transparent 71.5%)',
             WebkitMaskImage:
-              'radial-gradient(circle, transparent 66%, black 67%, black 69%, transparent 70%)',
+              'radial-gradient(circle, transparent 68%, black 69%, black 70.5%, transparent 71.5%)',
           }}
-          animate={reduce ? undefined : { rotate: 360 }}
-          transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
         />
 
-        <div className="absolute inset-[18%] overflow-hidden rounded-full sm:inset-[22%]">
-          <div className="absolute inset-0 rounded-full bg-gradient-to-b from-white/10 to-transparent" />
+        {/* Globe canvas */}
+        <div className="absolute left-1/2 top-1/2 z-[3] h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2">
           <LazySphereBoundary>
             <Suspense fallback={<SphereFallback />}>
               <HeroSphere />
@@ -146,28 +156,43 @@ function TechOrbitStage() {
           </LazySphereBoundary>
         </div>
 
-        <div className="pointer-events-none absolute bottom-[8%] left-1/2 h-8 w-[55%] -translate-x-1/2 rounded-[100%] bg-purple/20 blur-2xl" />
+        <div className="pointer-events-none absolute bottom-[14%] left-1/2 h-8 w-[40%] -translate-x-1/2 rounded-[100%] bg-cyan-400/8 blur-2xl" />
 
-        <div className="hidden sm:block">
-          <OrbitPills items={outer} radius={48} duration={52} />
-          <OrbitPills items={middle} radius={38} duration={38} reverse />
-          <OrbitPills items={inner} radius={28} duration={28} size="sm" />
+        {/* Two-layer GPU orbit */}
+        <div className="pointer-events-none absolute inset-0 z-[4] hidden sm:block">
+          <LogoOrbitRing items={outerOrbitLogos} radiusCqi={45} durationSec={32} size="md" />
+          <LogoOrbitRing
+            items={innerOrbitLogos}
+            radiusCqi={36}
+            durationSec={24}
+            reverse
+            size="sm"
+          />
         </div>
       </div>
 
-      <div className="relative mt-4 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)] sm:hidden">
+      {/* Mobile marquee — all logos */}
+      <div className="relative mt-5 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)] sm:hidden">
         <motion.div
-          className="flex w-max gap-2 px-1"
+          className="flex w-max gap-2.5 px-1"
           animate={reduce ? undefined : { x: ['0%', '-50%'] }}
-          transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+          transition={{ duration: 36, repeat: Infinity, ease: 'linear' }}
         >
-          {[...orbitTechs, ...orbitTechs].map((tech, i) => (
+          {[...allOrbitLogos, ...allOrbitLogos].map((tech, i) => (
             <span
               key={`${tech.label}-${i}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#d4af37]/35 bg-card/85 px-3 py-1.5 text-[11px] font-medium shadow-soft backdrop-blur"
+              className="hero-tech-chip hero-tech-chip--logo hero-tech-chip--static"
+              title={tech.label}
+              aria-label={tech.label}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-br from-[#fff4c2] to-[#d4af37]" />
-              <span className="gold-gradient-text font-semibold">{tech.label}</span>
+              <img
+                src={tech.logo}
+                alt=""
+                className="hero-tech-chip__logo"
+                width={22}
+                height={22}
+                draggable={false}
+              />
             </span>
           ))}
         </motion.div>
@@ -180,12 +205,17 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden gradient-hero text-text min-h-[100svh] lg:min-h-[100svh]">
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 gradient-mesh opacity-25" />
-        <div className="absolute left-[-20%] top-[8%] h-64 w-64 rounded-full bg-electric/14 blur-[90px] sm:h-[32rem] sm:w-[32rem]" />
-        <div className="absolute bottom-[0%] right-[-18%] h-56 w-56 rounded-full bg-purple/14 blur-[90px] sm:h-[28rem] sm:w-[28rem]" />
+        <div className="absolute inset-0 gradient-mesh opacity-20" />
+        <div className="absolute left-[-18%] top-[6%] h-72 w-72 rounded-full bg-electric/10 blur-[100px] sm:h-[34rem] sm:w-[34rem]" />
+        <div className="absolute bottom-[-5%] right-[-14%] h-64 w-64 rounded-full bg-[#d4af37]/10 blur-[100px] sm:h-[30rem] sm:w-[30rem]" />
       </div>
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 pb-14 pt-24 sm:gap-10 sm:px-6 sm:pb-16 sm:pt-28 lg:min-h-[100svh] lg:grid-cols-[1.02fr_0.98fr] lg:gap-2 lg:px-8 lg:pt-24">
+      {/* Constellation across the full hero section only */}
+      <div className="pointer-events-none absolute inset-0 z-[1]">
+        <ConstellationField className="hero-constellation" />
+      </div>
+
+      <div className="relative z-[2] mx-auto grid max-w-7xl items-center gap-10 px-4 pb-14 pt-24 sm:gap-12 sm:px-6 sm:pb-16 sm:pt-28 lg:min-h-[100svh] lg:grid-cols-[1.05fr_0.95fr] lg:gap-6 lg:px-8 lg:pt-24">
         <div className="relative z-10 order-1">
           <motion.div
             initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
@@ -194,10 +224,10 @@ export function Hero() {
             className="inline-flex items-center gap-2.5 rounded-full border border-border/80 bg-card/70 px-3 py-1.5 shadow-soft backdrop-blur-xl sm:px-3.5"
           >
             <span className="relative flex h-2 w-2">
-              <span className="absolute inset-0 animate-ping rounded-full bg-cyan/70" />
-              <span className="relative h-2 w-2 rounded-full bg-cyan shadow-[0_0_10px_color-mix(in_srgb,var(--cyan)_70%,transparent)]" />
+              <span className="absolute inset-0 animate-ping rounded-full bg-[#d4af37]/70" />
+              <span className="relative h-2 w-2 rounded-full bg-[#d4af37] shadow-[0_0_10px_rgba(212,175,55,0.7)]" />
             </span>
-            <span className="font-mono-label text-[0.58rem] text-purple sm:text-[0.62rem]">
+            <span className="font-mono-label text-[0.58rem] text-text-muted sm:text-[0.62rem]">
               <span className="opacity-55">//</span> {siteConfig.shortName}
             </span>
           </motion.div>
@@ -226,12 +256,7 @@ export function Hero() {
             transition={{ duration: duration.slow, delay: 0.24, ease: easeOutExpo }}
             className="mobile-stack-cta mt-6 sm:mt-8"
           >
-            <Button
-              to="/services"
-              variant="primary"
-              size="lg"
-              className=""
-            >
+            <Button to="/services" variant="primary" size="lg">
               Explore Our Services
               <ArrowRight size={18} />
             </Button>
@@ -275,7 +300,7 @@ export function Hero() {
             transition={{ duration: duration.slow, delay: 0.48, ease: easeOutExpo }}
             className="mt-5 inline-flex items-center gap-2 text-sm text-text-muted sm:mt-7"
           >
-            <Sparkles size={15} className="text-purple" />
+            <Sparkles size={15} className="text-[#d4af37]" />
             {siteConfig.tagline}
           </motion.p>
         </div>

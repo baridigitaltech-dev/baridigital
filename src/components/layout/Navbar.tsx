@@ -56,23 +56,51 @@ export function Navbar() {
               key={link.href}
               to={link.href}
               className={({ isActive }) =>
-                `relative px-3 py-2 text-sm font-medium rounded-lg transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                `nav-link group relative px-3 py-2 text-sm font-medium rounded-lg outline-none ${
                   isActive
-                    ? 'text-cyan'
+                    ? 'nav-link--active text-white'
                     : overDarkHero
-                      ? 'text-white/80 hover:text-white hover:bg-card/10'
-                      : 'text-text-muted hover:text-text hover:bg-card/70'
+                      ? 'text-white/75'
+                      : 'text-text-muted'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
-                  {link.label}
+                  <motion.span
+                    className="relative z-[1] inline-block"
+                    whileHover={
+                      reduce
+                        ? undefined
+                        : { y: -1, transition: { duration: 0.22, ease: easeOutExpo } }
+                    }
+                    whileTap={reduce ? undefined : { scale: 0.97 }}
+                  >
+                    {link.label}
+                  </motion.span>
+
+                  {/* Soft hover wash */}
+                  <span
+                    className={`pointer-events-none absolute inset-0 rounded-lg opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${
+                      overDarkHero ? 'bg-white/8' : 'bg-card/70'
+                    }`}
+                    aria-hidden
+                  />
+
+                  {/* Active underline */}
                   {isActive && (
                     <motion.span
                       layoutId="nav-underline"
-                      className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-electric to-purple"
+                      className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-white via-[#f6e27a] to-white"
                       transition={{ duration: duration.base, ease: easeOutExpo }}
+                    />
+                  )}
+
+                  {/* Hover underline (inactive links) */}
+                  {!isActive && (
+                    <span
+                      className="pointer-events-none absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#fff4c2] via-[#d4af37] to-[#fff4c2] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+                      aria-hidden
                     />
                   )}
                 </>
@@ -150,7 +178,7 @@ export function Navbar() {
                   <motion.div key={link.href} variants={navItem}>
                     <Link
                       to={link.href}
-                      className="block rounded-xl px-3 py-3.5 text-base font-medium text-text transition-colors active:bg-bg-secondary hover:bg-bg-secondary"
+                      className="block rounded-xl px-3 py-3.5 text-base font-medium text-text transition-all duration-300 hover:translate-x-1 hover:bg-bg-secondary hover:text-[#d4af37] active:bg-bg-secondary"
                     >
                       {link.label}
                     </Link>

@@ -7,6 +7,7 @@ import { WhatsAppFloat } from './WhatsAppFloat'
 import { ScrollToTop } from './ScrollToTop'
 import { PageTransition } from '@/components/ui/PageTransition'
 import { ScrollProgress } from '@/components/ui/ScrollProgress'
+import { TextCursor } from '@/components/ui/TextCursor'
 import { loadCalendlyAssets } from '@/lib/calendly'
 
 export function Layout() {
@@ -33,6 +34,7 @@ export function Layout() {
 
   return (
     <>
+      <TextCursor />
       <ScrollToTop />
       <ScrollProgress />
       <Navbar />
